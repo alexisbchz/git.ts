@@ -1,0 +1,15 @@
+{
+  "name": "git.ts",
+  "module": "src/main.ts",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "git.ts": "./src/main.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
