@@ -1,4 +1,6 @@
 #!/usr/bin/env bun
+import { CatFileCommand } from "./commands/cat-file";
+import { HashObjectCommand } from "./commands/hash-object";
 import { InitCommand } from "./commands/init";
 import { UsageError } from "./errors";
 
@@ -68,7 +70,10 @@ class CommandRegistry {
 }
 
 function commandName(commandType: CommandConstructor): string {
-  return commandType.name.replace(/Command$/, "").toLowerCase();
+  return commandType.name
+    .replace(/Command$/, "")
+    .replace(/([a-z])([A-Z])/g, "$1-$2")
+    .toLowerCase();
 }
 
 class HelpCommand implements Command {
@@ -88,7 +93,7 @@ class HelpCommand implements Command {
 }
 
 const registry = new CommandRegistry();
-registry.register(InitCommand, HelpCommand);
+registry.register(InitCommand, HashObjectCommand, CatFileCommand, HelpCommand);
 
 const app = new Application(registry);
 
